@@ -1,2 +1,2 @@
 // Paste the Web app URL you get after deploying Code.gs (see SETUP.md).
-export const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwMs5x9LcOEbRj8HyM_4zlKqyGToeTjK3UB7McgauyhCWQUGUPFzBJy32yXxIXcOJGM/exec";
+export const SCRIPT_URL ="https://script.google.com/macros/s/AKfycbxFzyHWUSy1Tz8qMzE83p_F0I6D3-shN3hFcewgsxZJX_lCVC6PnK_TTj-TSLB5BmbG/exec"
