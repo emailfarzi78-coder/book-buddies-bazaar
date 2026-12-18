@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Buddies Bazaar</title>
+<style>
+  :root {
+    --ivory:#fbf5e9; --paper:#fffdf7; --sand:#efe3cc;
+    --terracotta:#c2613f; --terracotta-d:#a34d2f;
+    --forest:#2f4a3a; --forest-l:#4c6b57;
+    --ink:#2a2a22; --muted:#7b7566; --line:#e6d9bf;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Georgia","Iowan Old Style",serif; background:var(--ivory); color:var(--ink); line-height:1.55; }
+  main { max-width:720px; margin:0 auto; padding:0 16px 64px; }
+  .hero { background:var(--forest); color:var(--ivory); border-radius:0 0 32px 32px; padding:28px 24px 0; margin:0 -16px 24px; text-align:center; overflow:hidden; }
+  .hero h1 { margin:0; font-size:2.2rem; letter-spacing:.5px; }
+  .hero h1 span { color:#f0b394; }
+  .hero p { margin:6px auto 0; max-width:460px; color:#dfe8df; font-size:.98rem; }
+  .hero svg { width:260px; max-width:70%; display:block; margin:8px auto 0; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:20px; }
+  .step { background:var(--sand); border-radius:16px; padding:12px 10px; text-align:center; font-size:.85rem; color:var(--forest); }
+  .step b { display:block; font-size:1.3rem; color:var(--terracotta); }
+  .card { background:var(--paper); border:1.5px solid var(--line); border-radius:20px; padding:18px; margin-bottom:16px; box-shadow:0 4px 0 var(--sand); }
+  h2 { font-size:1.15rem; margin:0 0 6px; color:var(--forest); }
+  .big { font-size:1.5rem; margin:0 0 2px; color:var(--forest); }
+  label { display:block; font-size:.88rem; color:var(--muted); margin:12px 0 4px; }
+  input, textarea, select { width:100%; padding:11px 12px; border:1.5px solid var(--line); border-radius:12px; background:var(--ivory); color:var(--ink); font:inherit; }
+  input:focus, textarea:focus, select:focus { outline:none; border-color:var(--terracotta); background:#fff; }
+  button { background:var(--terracotta); color:#fff; border:0; border-radius:999px; padding:10px 20px; font:inherit; cursor:pointer; margin:12px 6px 0 0; box-shadow:0 3px 0 var(--terracotta-d); }
+  button:active { transform:translateY(2px); box-shadow:0 1px 0 var(--terracotta-d); }
+  button.ghost { background:transparent; color:var(--forest); border:1.5px solid var(--forest); box-shadow:none; }
+  button.green { background:var(--forest); box-shadow:0 3px 0 #1f3228; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { background:#f6e2d6; color:var(--terracotta-d); border-radius:999px; padding:2px 12px; font-size:.82rem; }
+  .row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:12px 0; border-top:1.5px dashed var(--line); }
+  .row:first-child { border-top:0; }
+  .avatar { width:38px; height:38px; border-radius:50%; background:var(--forest-l); color:var(--ivory); display:flex; align-items:center; justify-content:center; font-weight:bold; flex:none; }
+  .who { display:flex; gap:12px; }
+  .x { background:none; color:var(--muted); padding:0 6px; margin:0; font-size:1.3rem; box-shadow:none; }
+  .match { text-align:center; padding:14px 0 4px; }
+  .match .name { font-size:1.9rem; color:var(--terracotta); }
+  .match .chips { justify-content:center; }
+  .note { font-size:.84rem; color:var(--muted); }
+  .hidden { display:none; }
+  footer { text-align:center; color:var(--muted); font-size:.82rem; margin-top:24px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>Book Buddies <span>Bazaar</span></h1>
+    <p>Tell us what you love to read. A friend will find and gift you the perfect book.</p>
+    <svg viewBox="0 0 260 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A person sitting on a cushion reading a book">
+      <ellipse cx="130" cy="176" rx="100" ry="12" fill="#243a2d"/>
+      <path d="M208 150 q-22-24 -8-52 q18 18 8 52z" fill="#6f9a7a"/>
+      <path d="M208 150 q10-26 30-34 q2 22 -30 34z" fill="#4c6b57"/>
+      <path d="M194 150h28l-4 24h-20z" fill="#c2613f"/>
+      <rect x="22" y="152" width="48" height="10" rx="2" fill="#c2613f"/>
+      <rect x="26" y="142" width="42" height="10" rx="2" fill="#efe3cc"/>
+      <rect x="20" y="132" width="46" height="10" rx="2" fill="#6f9a7a"/>
+      <ellipse cx="130" cy="166" rx="62" ry="13" fill="#efe3cc"/>
+      <path d="M84 156 q46 -22 92 0 q-6 12 -46 12 q-40 0 -46 -12z" fill="#3b5a47"/>
+      <path d="M104 96 q26-10 52 0 q8 30 4 58 q-30 10 -60 0 q-4-28 4-58z" fill="#c2613f"/>
+      <circle cx="130" cy="72" r="20" fill="#f1c9a5"/>
+      <path d="M110 70 q2-24 22-22 q18 2 18 22 q-8-12 -20-12 q-14 0 -20 12z" fill="#4a2f27"/>
+      <circle cx="130" cy="46" r="9" fill="#4a2f27"/>
+      <path d="M121 77 q4 3 8 0 M133 77 q4 3 8 0" stroke="#4a2f27" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <circle cx="119" cy="84" r="3.5" fill="#e8a38a" opacity=".7"/>
+      <circle cx="141" cy="84" r="3.5" fill="#e8a38a" opacity=".7"/>
+      <path d="M92 112 l38 8 l38 -8 v32 l-38 8 l-38 -8z" fill="#2f4a3a" stroke="#1f3228" stroke-width="2"/>
+      <path d="M97 114 l33 7 v28 l-33 -7z" fill="#fffdf7"/>
+      <path d="M163 114 l-33 7 v28 l33 -7z" fill="#f7efdc"/>
+      <path d="M103 126h20 M103 133h20 M137 126h20 M137 133h20" stroke="#c9b99a" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M108 104 q-16 14 -8 32" stroke="#a34d2f" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <path d="M152 104 q16 14 8 32" stroke="#a34d2f" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <circle cx="100" cy="138" r="6" fill="#f1c9a5"/>
+      <circle cx="160" cy="138" r="6" fill="#f1c9a5"/>
+      <path d="M52 70l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f0b394"/>
+      <path d="M205 60l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f0b394"/>
+      <path d="M176 36c-4-6-12-1-8 5l8 8 8-8c4-6-4-11-8-5z" fill="#c2613f"/>
+    </svg>
+  </header>
+
+  <div class="card hidden" id="setupWarn">
+    <h2>One-time setup needed</h2>
+    <p class="note">Paste your Google Apps Script web app URL into <b>config.js</b> (steps are in SETUP.md), then reload.</p>
+  </div>
+
+  <!-- landing: create or join a group -->
+  <div class="hidden" id="landing">
+    <div class="steps">
+      <div class="step"><b>1</b>Create a group &amp; share its link</div>
+      <div class="step"><b>2</b>Everyone adds their genres</div>
+      <div class="step"><b>3</b>Draw, then buy for your match</div>
+    </div>
+    <div class="card">
+      <h2>Start a new group</h2>
+      <label for="group">Group name</label>
+      <input id="group" placeholder="e.g. Office Book Club 2026">
+      <label for="budget">Suggested budget (optional)</label>
+      <input id="budget" placeholder="e.g. ₹500">
+      <button id="createBtn">Create group</button>
+    </div>
+    <div class="card">
+      <h2>Have a group code?</h2>
+      <input id="code" placeholder="e.g. 3fa9c1">
+      <button id="joinBtn" class="ghost">Join</button>
+    </div>
+  </div>
+
+  <!-- the group page -->
+  <div class="hidden" id="roomArea">
+    <div class="card">
+      <p class="big" id="roomTitle">Loading…</p>
+      <p class="note" id="budgetNote"></p>
+      <button id="copyBtn" class="ghost">Copy group link</button>
+      <p class="note">Share this one link with everyone. It never changes, and everyone sees the same list.</p>
+      <p class="note hidden" id="adminNote"><b>You're the organizer.</b> Keep this page's address (with <code>admin=</code>) private: it lets you draw and remove people. Bookmark it.</p>
+    </div>
+
+    <div class="card" id="addCard">
+      <h2>Add yourself</h2>
+      <label for="name">Your name</label>
+      <input id="name" placeholder="Farzi">
+      <label for="genres">Genres you'd love to read (comma separated)</label>
+      <input id="genres" placeholder="sci-fi, biography, self-help, thriller">
+      <label for="notes">Anything else? (authors you like, books you already own)</label>
+      <textarea id="notes" rows="2"></textarea>
+      <label for="pin">4-digit PIN (to see your match later)</label>
+      <input id="pin" inputmode="numeric" maxlength="4" placeholder="1234">
+      <button id="addBtn">Add me to the list</button>
+    </div>
+
+    <div class="card">
+      <h2>Readers (<span id="count">0</span>)</h2>
+      <div id="list"></div>
+    </div>
+
+    <div class="card">
+      <h2>Draw</h2>
+      <p class="note hidden" id="drawNote">When everyone has joined (3 or more), draw the matches. This locks the list.</p>
+      <button id="drawBtn" class="green hidden">Draw matches</button>
+      <p id="msg" class="note"></p>
+    </div>
+
+    <div class="card hidden" id="revealCard">
+      <h2>Who do I buy for?</h2>
+      <label for="me">I am…</label>
+      <select id="me"></select>
+      <label for="revealPin">My PIN</label>
+      <input id="revealPin" inputmode="numeric" maxlength="4" type="password">
+      <button id="revealBtn">Show my match</button>
+      <div id="result"></div>
+    </div>
+  </div>
+
+  <footer>Made with 📖 and a love of good stories</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
