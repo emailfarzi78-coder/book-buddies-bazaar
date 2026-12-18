@@ -127,11 +127,19 @@
       <input id="name" placeholder="Farzi">
       <label for="genres">Genres you'd love to read (comma separated)</label>
       <input id="genres" placeholder="sci-fi, biography, self-help, thriller">
-      <label for="notes">Anything else? (authors you like, books you already own)</label>
+      <!-- <label for="notes">Anything else? (authors you like, books you already own)</label>
+      <textarea id="notes" rows="2"></textarea> -->
+      <label for="books">Books you'd love to receive (1 to 3, one per line, format: Title by Author)</label>
+      <textarea id="books" rows="3" placeholder="Dune by Frank Herbert&#10;Atomic Habits by James Clear"></textarea>
+      <label for="owned">Books you already own (optional, up to 5, same format)</label>
+      <textarea id="owned" rows="2" placeholder="The Alchemist by Paulo Coelho"></textarea>
+      <label for="notes">Anything else? (optional)</label>
       <textarea id="notes" rows="2"></textarea>
       <label for="pin">4-digit PIN (to see your match later)</label>
       <input id="pin" inputmode="numeric" maxlength="4" placeholder="1234">
+      <!-- <button id="addBtn">Add me to the list</button> -->
       <button id="addBtn">Add me to the list</button>
+      <p id="addMsg" class="note"></p>
     </div>
 
     <div class="card">
