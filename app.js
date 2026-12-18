@@ -65,3 +65,75 @@ if (SCRIPT_URL.startsWith("PASTE")) {
       $("count").textContent = data.people.length;
       $("list").innerHTML = data.people.length ? data.people.map(p => `
         <div class="row"><div class="who"><div class="avatar">${esc(p.name[0].toUpperCase())}</div><div><b>${esc(p.name)}</b>
+          <div class="chips">${p.genres.map(g => `<span class="chip">${esc(g)}</span>`).join("")}</div>
+          ${bookList(p.books)}
+          ${p.notes ? `<div class="note">${esc(p.notes)}</div>` : ""}</div></div>
+          ${admin && !data.drawn ? `<button class="x" data-n="${esc(p.name)}" title="Remove">×</button>` : ""}</div>`).join("")
+        : '<p class="note">No one yet. Be the first!</p>';
+      document.querySelectorAll(".x").forEach(b => b.onclick = async () => {
+        if (!confirm("Remove " + b.dataset.n + "?")) return;
+        const r = await post({ action: "remove", room, admin, name: b.dataset.n });
+        if (r.error) say(r.error); refresh();
+      });
+      $("addCard").classList.toggle("hidden", data.drawn);
+      $("drawBtn").disabled = data.drawn;
+      $("revealCard").classList.toggle("hidden", !data.drawn);
+      const sel = $("me"), cur = sel.value;
+      sel.innerHTML = data.people.map(p => `<option>${esc(p.name)}</option>`).join("");
+      if (cur) sel.value = cur;
+    }
+
+    $("addBtn").onclick = async () => {
+      const name = $("name").value.trim(), pin = $("pin").value.trim();
+      const genres = $("genres").value.split(",").map(s => s.trim()).filter(Boolean);
+      const addSay = t => {
+        const el = $("addMsg") || $("msg"); // $("msg") is the fallback if the page is an older version
+        el.textContent = t;
+        el.style.color = /^(You're in|Saving)/.test(t) ? "var(--forest)" : "var(--terracotta-d)";
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      const books = lines("books"), owned = lines("owned");
+      if (!name || !genres.length) return addSay("Add your name and at least one genre.");
+      const err = checkBooks(books, 1, 3, "Books you'd love") || checkBooks(owned, 0, 5, "Books you already own");
+      if (err) return addSay(err);
+      if (!/^\d{4}$/.test(pin)) return addSay("Choose a 4-digit PIN (you'll need it to see your match).");
+      $("addBtn").disabled = true; addSay("Saving…");
+      const r = await post({ action: "add", room, name, genres, books, owned, notes: $("notes").value.trim(), pin });
+      $("addBtn").disabled = false;
+      if (r.error) return addSay(r.error);
+      $("name").value = $("genres").value = $("books").value = $("owned").value = $("notes").value = $("pin").value = "";
+      addSay("You're in! Share the group link with everyone else."); refresh();
+    };
+
+    $("copyBtn").onclick = async () => {
+      const link = location.origin + location.pathname + "?room=" + room; // no admin key
+      try { await navigator.clipboard.writeText(link); say("Group link copied."); }
+      catch (e) { say(link); }
+    };
+
+    $("drawBtn").onclick = async () => {
+      if (!data || data.people.length < 3) return say("Need at least 3 people.");
+      if (!confirm("Lock the list and draw? No one can join afterwards.")) return;
+      say("Drawing…");
+      const r = await post({ action: "draw", room, admin });
+      say(r.error || "Drawn! Everyone can now reveal their match."); refresh();
+    };
+
+    $("revealBtn").onclick = async () => {
+      say("Checking…");
+      const r = await post({ action: "reveal", room, name: $("me").value, pin: $("revealPin").value.trim() });
+      if (r.error) { $("result").innerHTML = ""; return say(r.error); }
+      say("");
+      $("result").innerHTML = `<div class="match"><div class="note">You're buying a book for</div>
+        <div class="name">${esc(r.name)}</div>
+        <div class="chips">${r.genres.map(g => `<span class="chip">${esc(g)}</span>`).join("")}</div>
+        <p class="note"><b>Books they'd love:</b></p>${bookList(r.books)}
+        ${(r.owned || []).length ? `<p class="note"><b>Already owns (don't buy these):</b></p>${bookList(r.owned)}` : ""}
+        ${r.notes ? `<p class="note">${esc(r.notes)}</p>` : ""}
+        ${r.budget ? `<p class="note">Budget: ${esc(r.budget)}</p>` : ""}</div>`;
+    };
+
+    refresh();
+    setInterval(() => { if (!document.hidden) refresh(); }, 15000); // pick up new people
+  }
+}
